@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tes Sikap Diri - SMAN 1 Bantaeng</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(0,0,0,0.5);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.7);
+            max-width: 400px;
+        }
+
+        h1 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .emoji {
+            font-size: 60px;
+            margin-bottom: 15px;
+            animation: float 2s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .question {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .yes {
+            background: #00c6ff;
+            color: white;
+        }
+
+        .no {
+            background: #ff4b5c;
+            color: white;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            opacity: 0.8;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="emoji">👉🙂</div>
+    <h1>Tes Sikap Diri<br>SMAN 1 Bantaeng</h1>
+    <div class="question" id="question">Apakah kamu sering mengerjakan tugas tepat waktu?</div>
+
+    <div id="buttons">
+        <button class="yes" onclick="answer(true)">Yes</button>
+        <button class="no" onclick="answer(false)">No</button>
+    </div>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+    const questions = [
+        "Apakah kamu sering mengerjakan tugas tepat waktu?",
+        "Apakah kamu menghargai guru saat mengajar?",
+        "Apakah kamu jujur dalam mengerjakan ujian?",
+        "Apakah kamu membantu teman yang kesulitan?",
+        "Apakah kamu disiplin datang ke sekolah?",
+        "Apakah kamu menjaga sikap di lingkungan sekolah?",
+        "Apakah kamu menggunakan waktu dengan baik?"
+    ];
+
+    let index = 0;
+    let score = 0;
+
+    function answer(isYes) {
+        if (isYes) score++;
+
+        index++;
+
+        if (index < questions.length) {
+            document.getElementById("question").innerText = questions[index];
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        let resultText = "";
+
+        if (score >= 6) {
+            resultText = "🌟 Sikapmu sangat baik! Pertahankan ya!";
+        } else if (score >= 4) {
+            resultText = "👍 Sikapmu cukup baik, tapi masih bisa ditingkatkan!";
+        } else {
+            resultText = "⚠️ Kamu perlu memperbaiki sikap agar lebih baik lagi!";
+        }
+
+        document.getElementById("question").style.display = "none";
+        document.getElementById("buttons").style.display = "none";
+        document.getElementById("result").innerText = resultText;
+    }
+</script>
+
+</body>
+</html>
